@@ -155,14 +155,14 @@ The project currently contains nine automated tests covering:
 
 - The pipeline has been implemented and tested locally.
 - MLflow currently uses a local SQLite tracking database and local artifact storage.
-- The GitHub Actions workflow files have been created and syntax-checked; successful GitHub-hosted workflow execution must still be verified.
+- Both GitHub Actions workflows have been successfully executed on GitHub. The CI workflow passed on push, and the manually triggered release workflow also completed successfully.
 - The release workflow currently uses an ephemeral GitHub runner. Its local MLflow registry and artifacts do not provide durable production state after the runner is removed.
 - A shared MLflow tracking server, persistent database, and durable artifact store are required for a production deployment.
 - Model serving, live monitoring, and clinical validation are outside the current implementation scope.
 
 ## Project Status
 
-Core local pipeline implementation completed. Automated tests passing (9/9). Research documentation and architecture diagram completed. GitHub Actions workflows created and syntax-checked; execution on GitHub remains unverified.
+Core local pipeline implementation completed. Automated tests passing (9/9). Research documentation and architecture diagram completed. GitHub Actions CI and manual release workflows successfully executed.
 
 ## Research References
 
