@@ -1,0 +1,26 @@
+﻿flowchart TD
+    A["Developer pushes code or opens PR"] --> B["GitHub Actions CI"]
+    B --> C["Install Python dependencies"]
+    C --> D["Run Pytest suite"]
+    D --> E{"Tests pass?"}
+
+    E -- No --> F["Fail CI workflow"]
+    E -- Yes --> G["Train Random Forest model"]
+
+    G --> H["MLflow Experiment Tracking"]
+    H --> I["Log parameters, metrics and artifacts"]
+    I --> J["Register model version"]
+    J --> K["Assign staging alias"]
+
+    K --> L["Evaluate exact staging version"]
+    L --> M{"All thresholds pass?"}
+
+    M -- No --> N["Block production promotion"]
+    M -- Yes --> O["Assign production alias"]
+
+    O --> P["Production model version approved"]
+
+    Q["GitHub Actions Release Workflow"] --> C
+
+    R["Current: local SQLite and artifacts"] -.-> H
+    S["Future: shared MLflow server, persistent database and artifact storage"] -.-> H
