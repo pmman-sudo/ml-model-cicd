@@ -1,4 +1,4 @@
-﻿from src.config import load_config
+from src.config import load_config
 from src.evaluate import check_thresholds
 
 

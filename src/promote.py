@@ -1,4 +1,4 @@
-﻿import mlflow
+import mlflow
 
 from src.config import load_config
 from src.evaluate import evaluate_model

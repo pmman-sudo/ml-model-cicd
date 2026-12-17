@@ -1,4 +1,4 @@
-﻿import sys
+import sys
 
 import mlflow
 import mlflow.sklearn

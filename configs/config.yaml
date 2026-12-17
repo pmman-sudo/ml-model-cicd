@@ -1,4 +1,4 @@
-﻿project:
+project:
   name: ml-model-cicd
   random_state: 42
 

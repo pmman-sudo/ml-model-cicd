@@ -1,4 +1,4 @@
-﻿import mlflow
+import mlflow
 import mlflow.sklearn
 
 from mlflow.models import infer_signature
