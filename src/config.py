@@ -1,3 +1,5 @@
+
+import os
 from pathlib import Path
 
 import yaml
@@ -17,3 +19,12 @@ def load_config():
         raise ValueError("Configuration file must contain a YAML mapping.")
 
     return config
+
+
+def get_tracking_uri(config):
+    """Return the configured MLflow URI, allowing an environment override."""
+
+    return (
+        os.getenv("MLFLOW_TRACKING_URI")
+        or config["mlflow"]["tracking_uri"]
+    )

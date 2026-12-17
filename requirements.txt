@@ -3,3 +3,4 @@ scikit-learn==1.10.0
 pandas==3.1.2
 pytest==9.2.0
 PyYAML==6.0.4
+dvc==3.66.1

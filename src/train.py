@@ -10,7 +10,7 @@ from sklearn.metrics import (
     f1_score,
 )
 
-from src.config import load_config
+from src.config import get_tracking_uri, load_config
 from src.data import load_data_split
 
 
@@ -19,7 +19,7 @@ def train_model():
 
     config = load_config()
 
-    tracking_uri = config["mlflow"]["tracking_uri"]
+    tracking_uri = get_tracking_uri(config)
     experiment_name = config["mlflow"]["experiment_name"]
     model_name = config["mlflow"]["registered_model_name"]
     staging_alias = config["mlflow"]["staging_alias"]

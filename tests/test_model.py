@@ -1,4 +1,4 @@
-from src.config import load_config
+from src.config import get_tracking_uri, load_config
 from src.evaluate import check_thresholds
 
 
@@ -65,3 +65,21 @@ def test_configuration_loads_expected_settings():
     assert config["mlflow"]["staging_alias"] == "staging"
     assert config["mlflow"]["production_alias"] == "production"
     assert config["evaluation"]["thresholds"]["accuracy"] == 0.95
+
+
+def test_tracking_uri_uses_yaml_default_when_environment_is_unset(monkeypatch):
+    monkeypatch.delenv("MLFLOW_TRACKING_URI", raising=False)
+
+    config = load_config()
+
+    assert get_tracking_uri(config) == config["mlflow"]["tracking_uri"]
+
+
+def test_tracking_uri_uses_environment_override(monkeypatch):
+    expected_uri = "https://mlflow.example.com"
+
+    monkeypatch.setenv("MLFLOW_TRACKING_URI", expected_uri)
+
+    config = load_config()
+
+    assert get_tracking_uri(config) == expected_uri

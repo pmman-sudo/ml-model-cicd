@@ -24,7 +24,7 @@ models/*
 !models/.gitkeep
 
 # Generated data
-data/*
+data/*.csv
 !data/.gitkeep
 
 # DVC

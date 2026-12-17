@@ -48,20 +48,23 @@ def setup_promotion_test(monkeypatch, evaluation_result):
     return client, evaluated_uris
 
 
-def test_failed_evaluation_blocks_production_promotion(monkeypatch):
+
+def test_failed_evaluation_blocks_production_promotion(monkeypatch, capsys):
     client, evaluated_uris = setup_promotion_test(
         monkeypatch,
         evaluation_result=False,
     )
 
     result = promote.promote_model()
+    output = capsys.readouterr().out
+    print(output)
 
     assert result is False
+    assert "PROMOTION BLOCKED: Model evaluation failed." in output
     assert evaluated_uris == [
         "models:/breast-cancer-classifier/4"
     ]
     assert client.promoted_aliases == []
-
 
 def test_successful_evaluation_promotes_exact_staging_version(monkeypatch):
     client, evaluated_uris = setup_promotion_test(

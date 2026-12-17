@@ -1,6 +1,6 @@
 import mlflow
 
-from src.config import load_config
+from src.config import get_tracking_uri, load_config
 from src.evaluate import evaluate_model
 
 
@@ -9,7 +9,7 @@ def promote_model():
 
     config = load_config()
 
-    tracking_uri = config["mlflow"]["tracking_uri"]
+    tracking_uri = get_tracking_uri(config)
     model_name = config["mlflow"]["registered_model_name"]
     staging_alias = config["mlflow"]["staging_alias"]
     production_alias = config["mlflow"]["production_alias"]
